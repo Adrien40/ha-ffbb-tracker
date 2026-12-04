@@ -46,8 +46,5 @@ show_missing = true
 
 [tool.mypy]
 python_version = "3.14"
-warn_unused_ignores = true
-warn_redundant_casts = true
-warn_unused_configs = true
-check_untyped_defs = true
-no_implicit_optional = true
+strict = true
+files = ["custom_components/ffbb_tracker"]
