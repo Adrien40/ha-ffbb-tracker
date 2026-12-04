@@ -280,4 +280,4 @@ def test_release_command_works_on_the_repository_files():
 
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip()
-    assert "🏀🏀🏀" not in result.stdout
+    assert "# 🏀🏀🏀" in result.stdout
