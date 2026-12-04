@@ -10,19 +10,10 @@ rules:
     status: done
     comment: DataUpdateCoordinator with dynamic interval (_compute_update_interval), tightened around match time.
   brands:
-    status: exempt
+    status: done
     comment: >
-      Per official docs (developers.home-assistant.io/docs/core/integration/
-      brand_images, updated Apr 2026): "Before HA 2026.3, custom integrations
-      were also required to add their brand images to the brands repository.
-      Starting with HA 2026.3, custom integrations can include their own
-      brand images" via a local brand/ directory -- a PR to
-      home-assistant/brands is only needed if this integration is ever
-      contributed to HA Core. Submissions for custom integrations are also
-      actively rejected: their close-new-custom-integrations.yml workflow
-      auto-closes any PR adding a new domain folder (confirmed against a
-      real closed PR, #10259, May 2026). Already covered here by the
-      brand/ folder (icon.png, icon@2x.png, logo.png, logo@2x.png).
+      Ships local brand/ assets (icon.png, icon@2x.png, logo.png, logo@2x.png),
+      supported natively by Home Assistant 2026.3+ for custom integrations.
   common-modules:
     status: done
     comment: Shared api.py/coordinator.py/const.py modules used across all platforms.
