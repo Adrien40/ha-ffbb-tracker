@@ -40,6 +40,7 @@ asyncio_default_fixture_loop_scope = "function"
 
 [tool.coverage.run]
 source = ["custom_components/ffbb_tracker"]
+branch = true
 
 [tool.coverage.report]
 show_missing = true
