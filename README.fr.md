@@ -1,7 +1,7 @@
 [![English](https://img.shields.io/badge/Language-English-red)](README.md) [![Français](https://img.shields.io/badge/Langue-Fran%C3%A7ais-blue)](#)
 
 # FFBB Tracker pour Home Assistant 🏀
-[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-FF6B00.svg)](https://github.com/hacs/integration)
 [![GitHub Release](https://img.shields.io/github/v/release/Adrien40/ha-ffbb-tracker)](https://github.com/Adrien40/ha-ffbb-tracker/releases)
 [![Licence : GPL v3](https://img.shields.io/badge/Licence-GPLv3-blue.svg)](https://github.com/Adrien40/ha-ffbb-tracker/blob/main/LICENSE)
 [![Tests](https://img.shields.io/github/actions/workflow/status/Adrien40/ha-ffbb-tracker/tests.yaml?branch=main&label=tests)](https://github.com/Adrien40/ha-ffbb-tracker/actions/workflows/tests.yaml)
@@ -112,6 +112,8 @@ Conçue pour les joueuses, joueurs, parents et supporters de basketball amateur 
 ---
 
 ### 🚀 Installation
+
+[![Ouvrir dans HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Adrien40&repository=ha-ffbb-tracker&category=integration)
 
 #### Via le Marketplace (Home Assistant à partir de la 2026.11)
 Depuis la 2026.11, HACS est intégré à Home Assistant sous le nom de **Marketplace**. Ce dépôt n'étant pas (encore) dans son catalogue, ajoutez-le depuis son lien. Cliquez sur ce bouton pour ouvrir le Marketplace, puis continuez à l'étape 2 :
