@@ -50,7 +50,7 @@ Si ce projet vous est utile, vous pouvez soutenir son développement 🙏
 ### 📊 Visualisation
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Adrien40/ha-ffbb-tracker-card/refs/heads/main/docs/screenshots/card_preview.gif" width="500">
+  <img src="https://raw.githubusercontent.com/Adrien40/ha-ffbb-tracker-card/refs/heads/main/docs/screenshots/fr/card_preview.gif" width="500">
 </p>
 
 <p align="center">

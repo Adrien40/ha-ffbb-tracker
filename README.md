@@ -49,7 +49,7 @@ If you find this project useful, you can support its development 🙏
 ### 📊 Overview
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Adrien40/ha-ffbb-tracker-card/refs/heads/main/docs/screenshots/card_preview.gif" width="500">
+  <img src="https://raw.githubusercontent.com/Adrien40/ha-ffbb-tracker-card/refs/heads/main/docs/screenshots/en/card_preview.gif" width="500">
 </p>
 
 <p align="center">
