@@ -90,7 +90,7 @@ async def test_async_setup_entry_loads_coordinator_platforms_and_services(hass):
     entity_registry = er.async_get(hass)
     entries = er.async_entries_for_config_entry(entity_registry, entry.entry_id)
     platforms = [e.entity_id.split(".")[0] for e in entries]
-    assert platforms.count("sensor") == 12
+    assert platforms.count("sensor") == 13
     assert platforms.count("binary_sensor") == 3
     assert platforms.count("button") == 1
     assert platforms.count("calendar") == 1

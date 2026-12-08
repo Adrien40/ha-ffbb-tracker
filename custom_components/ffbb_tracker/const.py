@@ -61,6 +61,7 @@ MAX_LIVE_WINDOW_AFTER_HOURS: Final = 6
 
 # Options
 CONF_SCAN_INTERVAL: Final = "scan_interval"
+CONF_CUSTOM_TEAM_NAME: Final = "custom_team_name"
 
 # A 404 on the tracked poule/engagement persisting this many days is treated
 # as a season rollover (the FFBB reassigns engagement/poule IDs every new
@@ -149,6 +150,8 @@ ATTR_OPPONENT_LOGO_URL: Final = "opponent_logo_url"
 ATTR_IS_STALE: Final = "is_stale"
 ATTR_RESULT_GRACE_HOURS: Final = "result_grace_hours"
 ATTR_IS_EXEMPT: Final = "is_exempt"
+ATTR_OFFICIAL_NAME: Final = "official_name"
+ATTR_CUSTOM_NAME: Final = "custom_name"
 
 # Value of the rank evolution sensor's `status` attribute while the team has no
 # official ranking yet. A stable code, translated by Home Assistant (see

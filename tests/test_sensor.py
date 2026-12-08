@@ -32,8 +32,11 @@ from homeassistant.helpers.restore_state import RestoreEntity
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.ffbb_tracker.const import (
+    ATTR_CUSTOM_NAME,
     ATTR_GYM_CITY,
+    ATTR_OFFICIAL_NAME,
     CONF_COMPETITION_NAME,
+    CONF_CUSTOM_TEAM_NAME,
     CONF_ENGAGEMENT_ID,
     CONF_ORGANISME_ID,
     CONF_POULE_ID,
@@ -60,6 +63,7 @@ from custom_components.ffbb_tracker.sensor import (
     FFBBRankEvolutionExtraData,
     FFBBRankEvolutionSensor,
     FFBBRankSensor,
+    FFBBTeamSensor,
     _get_form_letters,
     _safe_int_value,
     async_setup_entry,
@@ -168,7 +172,7 @@ async def test_async_setup_entry_registers_all_twelve_sensors(hass):
 
     await async_setup_entry(hass, entry, added.extend)
 
-    assert len(added) == 12
+    assert len(added) == 13
 
 
 # ---------------------------------------------------------------------------
@@ -1576,3 +1580,43 @@ def test_next_match_location_sensor_exposes_formatted_address(hass):
     assert attrs["formatted_address"] == (
         "Gymnase Andre Chavanne, 1 rue du Stade, 40000, Mont-de-Marsan"
     )
+
+
+def test_team_sensor_returns_official_name_by_default(hass):
+    """Without a custom name option, the Team sensor exposes the official name."""
+    coordinator = _make_coordinator(hass)
+    sensor = FFBBTeamSensor(coordinator)
+
+    assert sensor.native_value == "Basket Landes"
+    assert sensor.extra_state_attributes == {
+        ATTR_OFFICIAL_NAME: "Basket Landes",
+        ATTR_CUSTOM_NAME: None,
+        "competition": "Excellence Régionale",
+        "engagement_id": "engagement-123",
+    }
+
+
+def test_team_sensor_prefers_trimmed_custom_name_from_options(hass):
+    """Issue #3: custom_team_name option drives the Team sensor and its attributes."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={
+            CONF_ENGAGEMENT_ID: "engagement-123",
+            CONF_POULE_ID: "poule-1",
+            CONF_TEAM_NAME: "ENTENTE SPORTIVE - 2",
+            CONF_COMPETITION_NAME: "Excellence Régionale",
+            CONF_ORGANISME_ID: "org-1",
+        },
+        options={CONF_CUSTOM_TEAM_NAME: "  U15 Léo  "},
+    )
+    entry.add_to_hass(hass)
+    coordinator = FFBBDataUpdateCoordinator(hass, client=None, entry=entry)
+    sensor = FFBBTeamSensor(coordinator)
+
+    assert sensor.native_value == "U15 Léo"
+    assert sensor.extra_state_attributes == {
+        ATTR_OFFICIAL_NAME: "ENTENTE SPORTIVE - 2",
+        ATTR_CUSTOM_NAME: "U15 Léo",
+        "competition": "Excellence Régionale",
+        "engagement_id": "engagement-123",
+    }

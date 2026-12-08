@@ -19,6 +19,7 @@ from homeassistant.util import dt as dt_util
 from .api import FFBBApiError, FFBBClient, FFBBConnectionError, FFBBNotFoundError
 from .const import (
     CONF_COMPETITION_NAME,
+    CONF_CUSTOM_TEAM_NAME,
     CONF_ENGAGEMENT_ID,
     CONF_LIVE_POLLING,
     CONF_LIVE_SCAN_INTERVAL,
@@ -417,7 +418,11 @@ class FFBBDataUpdateCoordinator(DataUpdateCoordinator[FFBBTeamData]):
         self.client = client
         self.engagement_id = str(entry.data[CONF_ENGAGEMENT_ID])
         self.poule_id = str(entry.data[CONF_POULE_ID])
-        self.team_name = str(entry.data[CONF_TEAM_NAME])
+        self.official_team_name = str(entry.data[CONF_TEAM_NAME])
+        self.custom_team_name = str(
+            entry.options.get(CONF_CUSTOM_TEAM_NAME, "") or ""
+        ).strip()
+        self.team_name = self.custom_team_name or self.official_team_name
         self.competition_name = str(entry.data[CONF_COMPETITION_NAME])
 
         self._base_interval_minutes = entry.options.get(
@@ -1214,6 +1219,9 @@ class FFBBDataUpdateCoordinator(DataUpdateCoordinator[FFBBTeamData]):
             standing_url = _build_team_url(club_code, row_engagement_id)
             standing_logo_url = _build_logo_url(base_url, team_logo_id or club_logo_id)
 
+            if row_engagement_id == self.engagement_id and self.custom_team_name:
+                team_label = self.custom_team_name
+
             standing_entry = {
                 "position": pos,
                 "engagement_id": row_engagement_id or None,
@@ -1288,7 +1296,11 @@ class FFBBDataUpdateCoordinator(DataUpdateCoordinator[FFBBTeamData]):
         code_map = engagement_to_code or {}
 
         if is_home:
-            team_name = _opt_str(match.get("nomEquipe1")) or self.team_name
+            team_name = (
+                self.custom_team_name
+                or _opt_str(match.get("nomEquipe1"))
+                or self.official_team_name
+            )
             raw_opponent_name = _opt_str(match.get("nomEquipe2"))
             opponent_name = raw_opponent_name or "Adversaire"
             opponent_org = org_eq2
@@ -1303,7 +1315,11 @@ class FFBBDataUpdateCoordinator(DataUpdateCoordinator[FFBBTeamData]):
             opponent_score = score2
             opponent_engagement_id = eq2_id
         else:
-            team_name = _opt_str(match.get("nomEquipe2")) or self.team_name
+            team_name = (
+                self.custom_team_name
+                or _opt_str(match.get("nomEquipe2"))
+                or self.official_team_name
+            )
             raw_opponent_name = _opt_str(match.get("nomEquipe1"))
             opponent_name = raw_opponent_name or "Adversaire"
             opponent_org = org_eq1

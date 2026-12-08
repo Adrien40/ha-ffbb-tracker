@@ -29,7 +29,7 @@ def team_device_info(coordinator: FFBBDataUpdateCoordinator) -> DeviceInfo:
     """Return the device every entity of a tracked team belongs to."""
     return DeviceInfo(
         identifiers={(DOMAIN, coordinator.engagement_id)},
-        name=f"{coordinator.team_name} - {coordinator.competition_name}",
+        name=f"{coordinator.official_team_name} - {coordinator.competition_name}",
         manufacturer="FFBB",
         model=coordinator.competition_name,
         entry_type=DeviceEntryType.SERVICE,

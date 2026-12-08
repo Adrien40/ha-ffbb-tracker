@@ -19,6 +19,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from . import FFBBConfigEntry
 from .const import (
+    ATTR_CUSTOM_NAME,
     ATTR_GYM_ADDRESS,
     ATTR_GYM_CITY,
     ATTR_GYM_NAME,
@@ -26,6 +27,7 @@ from .const import (
     ATTR_IS_HOME,
     ATTR_IS_STALE,
     ATTR_MATCH_DATE,
+    ATTR_OFFICIAL_NAME,
     ATTR_OPPONENT_LOGO_URL,
     ATTR_OPPONENT_SCORE,
     ATTR_RESULT_GRACE_HOURS,
@@ -90,6 +92,7 @@ async def async_setup_entry(
             FFBBRankEvolutionSensor(coordinator),
             FFBBPouleSensor(coordinator),
             FFBBFormSensor(coordinator),
+            FFBBTeamSensor(coordinator),
         ]
     )
 
@@ -726,4 +729,29 @@ class FFBBFormSensor(FFBBSensorBase):
             "losses": sum(1 for match in recent if match.result == "loss"),
             "draws": sum(1 for match in recent if match.result == "draw"),
             "current_streak": f"{streak_length}{letters[streak_result]}",
+        }
+
+
+class FFBBTeamSensor(FFBBSensorBase):
+    """Sensor exposing the team display name (custom name or official FFBB name)."""
+
+    _attr_translation_key = "team"
+
+    def __init__(self, coordinator: FFBBDataUpdateCoordinator) -> None:
+        """Initialize the team sensor."""
+        super().__init__(coordinator, "team")
+
+    @property
+    def native_value(self) -> str:
+        """Return the active display name for the tracked team."""
+        return self.coordinator.team_name[:255]
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Return official and custom name metadata for templates and cards."""
+        return {
+            ATTR_OFFICIAL_NAME: self.coordinator.official_team_name,
+            ATTR_CUSTOM_NAME: self.coordinator.custom_team_name or None,
+            "competition": self.coordinator.competition_name,
+            "engagement_id": self.coordinator.engagement_id,
         }

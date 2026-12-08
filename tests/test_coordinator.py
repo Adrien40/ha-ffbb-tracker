@@ -33,6 +33,7 @@ from custom_components.ffbb_tracker.api import (
 )
 from custom_components.ffbb_tracker.const import (
     CONF_COMPETITION_NAME,
+    CONF_CUSTOM_TEAM_NAME,
     CONF_ENGAGEMENT_ID,
     CONF_ORGANISME_ID,
     CONF_PHASE_CHANGE_DAYS,
@@ -3271,3 +3272,40 @@ def test_match_logo_urls_from_bare_club_logo_ids_unchanged(hass):
         "https://api.ffbb.app/assets/home-club-uuid?height=220&fit=contain&format=avif"
     )
     assert "/assets/away-club-uuid" in parsed.opponent_logo_url
+
+
+def test_custom_team_name_propagates_to_data_matches_and_standings_only(
+    hass, sample_poule_data
+):
+    """custom_team_name overrides display name in fixtures/standings, not device ID/name."""
+    from custom_components.ffbb_tracker.entity import team_device_info
+
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        data={
+            CONF_ENGAGEMENT_ID: "engagement-123",
+            CONF_POULE_ID: "poule-1",
+            CONF_TEAM_NAME: "Basket Landes",
+            CONF_COMPETITION_NAME: "Excellence Régionale",
+            CONF_ORGANISME_ID: "org-1",
+        },
+        options={CONF_CUSTOM_TEAM_NAME: "U15 Filles"},
+    )
+    entry.add_to_hass(hass)
+    coordinator = FFBBDataUpdateCoordinator(hass, client=None, entry=entry)
+
+    assert coordinator.official_team_name == "Basket Landes"
+    assert coordinator.custom_team_name == "U15 Filles"
+    assert coordinator.team_name == "U15 Filles"
+    # Device name stays anchored to the official FFBB name so entity IDs never drift
+    assert (
+        team_device_info(coordinator)["name"] == "Basket Landes - Excellence Régionale"
+    )
+
+    data = coordinator._process_poule_data(sample_poule_data)
+    assert data.team_name == "U15 Filles"
+    assert all(m.team_name == "U15 Filles" for m in data.fixtures)
+    own_row = next(
+        row for row in data.standings if row["engagement_id"] == "engagement-123"
+    )
+    assert own_row["team_name"] == "U15 Filles"

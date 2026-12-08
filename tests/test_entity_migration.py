@@ -44,7 +44,7 @@ OLD_ID = "100"
 NEW_ID = "200"
 TEAM = "UJSBP U13M"
 COMPETITION = "Départementale U13"
-ENTITY_COUNT = 19
+ENTITY_COUNT = 20
 
 
 @pytest.fixture

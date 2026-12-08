@@ -21,10 +21,12 @@
         "description": "Choose the team to track.",
         "data": {
           "team_filter": "Filter teams (optional)",
-          "engagement_id": "Team"
+          "engagement_id": "Team",
+          "custom_team_name": "Custom team name (optional)"
         },
         "data_description": {
-          "team_filter": "Type part of a team, category or competition name (e.g. U13) and select Submit to narrow the list. Submit again to confirm the team chosen."
+          "team_filter": "Type part of a team, category or competition name (e.g. U13) and select Submit to narrow the list. Submit again to confirm the team chosen.",
+          "custom_team_name": "Optional display name used everywhere (Team sensor, calendar, automations, dashboards). Leave blank to keep the official FFBB name."
         }
       }
     },
@@ -51,6 +53,7 @@
         "title": "FFBB Tracker Options",
         "description": "Configure update polling intervals and optionally enable faster polling around match times to get scores sooner.",
         "data": {
+          "custom_team_name": "Custom team name",
           "scan_interval": "Standard update interval (minutes)",
           "live_polling": "Faster polling on match days",
           "live_scan_interval": "Live update interval (minutes)",
@@ -58,6 +61,7 @@
           "phase_change_days": "Days without a match before a phase change alert"
         },
         "data_description": {
+          "custom_team_name": "Optional display name used by the Team sensor, calendar, services, and dashboards (leave blank to keep the official FFBB name).",
           "scan_interval": "Check frequency outside match windows (15 to 1440 min).",
           "live_polling": "Automatically switches to a shorter interval around match times.",
           "live_scan_interval": "Check frequency in fast polling mode (2 to 15 min).",
@@ -183,6 +187,9 @@
       },
       "form": {
         "name": "Recent form"
+      },
+      "team": {
+        "name": "Team"
       }
     }
   },

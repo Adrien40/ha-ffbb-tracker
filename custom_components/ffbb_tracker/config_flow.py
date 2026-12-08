@@ -18,12 +18,14 @@ from homeassistant.helpers.selector import (
     NumberSelector,
     NumberSelectorConfig,
     NumberSelectorMode,
+    TextSelector,
 )
 
 from . import get_rate_limiter
 from .api import FFBBClient
 from .const import (
     CONF_COMPETITION_NAME,
+    CONF_CUSTOM_TEAM_NAME,
     CONF_LIVE_POLLING,
     CONF_LIVE_SCAN_INTERVAL,
     CONF_LIVE_WINDOW_AFTER_HOURS,
@@ -195,11 +197,20 @@ class FFBBTrackerConfigFlow(ConfigFlow, domain=DOMAIN):
                 data, title = build_entry(
                     selected_engagement, engagement_id, organisme_id
                 )
-                return await self._finalize_entry(engagement_id, data, title)
+                custom_name = str(
+                    user_input.get(CONF_CUSTOM_TEAM_NAME, "") or ""
+                ).strip()
+                return await self._finalize_entry(
+                    engagement_id, data, title, custom_team_name=custom_name
+                )
+
+        fields = dict(chooser.schema_fields())
+        if not self._reconfigure_entry:
+            fields[vol.Optional(CONF_CUSTOM_TEAM_NAME, default="")] = TextSelector()
 
         return self.async_show_form(
             step_id="team",
-            data_schema=vol.Schema(chooser.schema_fields()),
+            data_schema=vol.Schema(fields),
             errors=chooser.errors,
         )
 
@@ -237,6 +248,8 @@ class FFBBTrackerConfigFlow(ConfigFlow, domain=DOMAIN):
         engagement_id: str,
         data: dict[str, Any],
         title: str,
+        *,
+        custom_team_name: str = "",
     ) -> ConfigFlowResult:
         """Create a new entry or update the one being reconfigured."""
         await self.async_set_unique_id(engagement_id)
@@ -271,6 +284,9 @@ class FFBBTrackerConfigFlow(ConfigFlow, domain=DOMAIN):
         return self.async_create_entry(
             title=title,
             data=data,
+            options={CONF_CUSTOM_TEAM_NAME: custom_team_name}
+            if custom_team_name
+            else {},
         )
 
     async def async_step_reconfigure(
@@ -289,9 +305,15 @@ class FFBBTrackerOptionsFlow(OptionsFlowWithReload):
     ) -> ConfigFlowResult:
         """Manage integration options."""
         if user_input is not None:
-            return self.async_create_entry(data=user_input)
+            cleaned = dict(user_input)
+            if CONF_CUSTOM_TEAM_NAME in cleaned:
+                cleaned[CONF_CUSTOM_TEAM_NAME] = str(
+                    cleaned[CONF_CUSTOM_TEAM_NAME] or ""
+                ).strip()
+            return self.async_create_entry(data=cleaned)
 
         options = self.config_entry.options
+        current_custom_name = str(options.get(CONF_CUSTOM_TEAM_NAME, "") or "").strip()
         current_interval = options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
         current_live_enabled = options.get(CONF_LIVE_POLLING, DEFAULT_LIVE_POLLING)
         current_live_interval = options.get(
@@ -307,6 +329,9 @@ class FFBBTrackerOptionsFlow(OptionsFlowWithReload):
 
         schema = vol.Schema(
             {
+                vol.Optional(
+                    CONF_CUSTOM_TEAM_NAME, default=current_custom_name
+                ): TextSelector(),
                 vol.Required(CONF_SCAN_INTERVAL, default=current_interval): vol.All(
                     NumberSelector(
                         NumberSelectorConfig(

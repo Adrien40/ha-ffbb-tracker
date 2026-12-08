@@ -21,11 +21,13 @@ test, not just visual review.
 
 from __future__ import annotations
 
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 import pytest
 import voluptuous as vol
 from homeassistant.config_entries import SOURCE_RECONFIGURE
+from homeassistant.core import HomeAssistant
+from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import device_registry as dr
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
@@ -34,9 +36,13 @@ from custom_components.ffbb_tracker.api import (
     FFBBConnectionError,
     FFBBNotFoundError,
 )
-from custom_components.ffbb_tracker.config_flow import FFBBTrackerConfigFlow
+from custom_components.ffbb_tracker.config_flow import (
+    FFBBTrackerConfigFlow,
+    FFBBTrackerOptionsFlow,
+)
 from custom_components.ffbb_tracker.const import (
     CONF_COMPETITION_NAME,
+    CONF_CUSTOM_TEAM_NAME,
     CONF_ENGAGEMENT_ID,
     CONF_LIVE_POLLING,
     CONF_LIVE_SCAN_INTERVAL,
@@ -644,6 +650,7 @@ async def test_club_selection_with_unknown_club_id_aborts(hass):
     """
     flow = FFBBTrackerConfigFlow()
     flow.hass = hass
+    flow.context = {}
     flow._clubs = SAMPLE_CLUBS
 
     result = await flow.async_step_club(user_input={"club_id": "999"})
@@ -1116,3 +1123,100 @@ async def test_options_flow_schema_rejects_an_out_of_range_phase_change_delay(ha
 
     with pytest.raises(vol.MultipleInvalid):
         result["data_schema"]({CONF_PHASE_CHANGE_DAYS: MAX_PHASE_CHANGE_DAYS + 1})
+
+
+async def test_options_flow_custom_team_name_defaults_saves_trims_and_clears(hass):
+    """Issue #3: custom_team_name defaults to '', strips whitespace on save, and clears."""
+    entry = _make_tracked_entry()
+    entry.add_to_hass(hass)
+
+    # Default is empty string
+    init_res = await hass.config_entries.options.async_init(entry.entry_id)
+    assert init_res["data_schema"]({})[CONF_CUSTOM_TEAM_NAME] == ""
+
+    # Saving trims surrounding spaces
+    saved = await hass.config_entries.options.async_configure(
+        init_res["flow_id"], user_input={CONF_CUSTOM_TEAM_NAME: "  U15 Léo  "}
+    )
+    assert saved["type"] == "create_entry"
+    assert entry.options[CONF_CUSTOM_TEAM_NAME] == "U15 Léo"
+
+    # Re-opening pre-fills saved value; clearing saves ""
+    reopen = await hass.config_entries.options.async_init(entry.entry_id)
+    assert reopen["data_schema"]({})[CONF_CUSTOM_TEAM_NAME] == "U15 Léo"
+    cleared = await hass.config_entries.options.async_configure(
+        reopen["flow_id"], user_input={CONF_CUSTOM_TEAM_NAME: "   "}
+    )
+    assert cleared["type"] == "create_entry"
+    assert entry.options[CONF_CUSTOM_TEAM_NAME] == ""
+
+
+async def test_initial_team_step_saves_custom_team_name_in_options(hass):
+    """Setting custom_team_name during initial setup stores it in entry.options."""
+    flow = FFBBTrackerConfigFlow()
+    flow.hass = hass
+    flow.context = {}
+    flow._selected_club = {"id": "org-1", "nom": "Basket Landes"}
+    flow._engagements = [
+        {
+            "id": "123456",
+            "nom": "ENTENTE SPORTIVE - 2",
+            "idCompetition": {"nom": "Excellence Régionale"},
+            "idPoule": {"id": "poule-1"},
+            "idOrganisme": {"id": "org-1"},
+        }
+    ]
+
+    form = await flow.async_step_team()
+    assert form["type"] == "form"
+    assert CONF_CUSTOM_TEAM_NAME in form["data_schema"]({"engagement_id": "123456"})
+
+    res = await flow.async_step_team(
+        {"engagement_id": "123456", CONF_CUSTOM_TEAM_NAME: "  U15 Léo  "}
+    )
+    assert res["type"] == "create_entry"
+    assert res["options"] == {CONF_CUSTOM_TEAM_NAME: "U15 Léo"}
+
+
+async def test_config_flow_reconfigure_team_form_hides_custom_name(
+    hass: HomeAssistant,
+) -> None:
+    """Reconfigure team form omits custom_team_name field."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="Team A",
+        data={CONF_ENGAGEMENT_ID: "12345", CONF_TEAM_NAME: "Team A"},
+        unique_id="12345",
+    )
+    entry.add_to_hass(hass)
+
+    flow = FFBBTrackerConfigFlow()
+    flow.hass = hass
+    flow._reconfigure_entry = entry
+    flow._team_chooser = MagicMock()
+    flow._team_chooser.schema_fields.return_value = {}
+    flow._team_chooser.errors = {}
+
+    res = await flow.async_step_team()
+    assert res["type"] is FlowResultType.FORM
+    assert CONF_CUSTOM_TEAM_NAME not in res["data_schema"].schema
+
+
+async def test_options_flow_without_custom_team_name_key(
+    hass: HomeAssistant,
+) -> None:
+    """Options flow handles user_input without custom_team_name key."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="Team A",
+        data={CONF_ENGAGEMENT_ID: "12345", CONF_TEAM_NAME: "Team A"},
+        unique_id="12345",
+    )
+    entry.add_to_hass(hass)
+
+    flow = FFBBTrackerOptionsFlow()
+    flow.hass = hass
+    flow.handler = entry.entry_id
+    res = await flow.async_step_init(user_input={CONF_SCAN_INTERVAL: 60})
+    assert res["type"] is FlowResultType.CREATE_ENTRY
+    assert res["data"] == {CONF_SCAN_INTERVAL: 60}

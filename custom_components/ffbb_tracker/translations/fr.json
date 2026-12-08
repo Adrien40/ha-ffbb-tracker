@@ -21,10 +21,12 @@
         "description": "Choisissez l'équipe à suivre.",
         "data": {
           "team_filter": "Filtrer les équipes (facultatif)",
-          "engagement_id": "Équipe"
+          "engagement_id": "Équipe",
+          "custom_team_name": "Nom personnalisé de l'équipe (facultatif)"
         },
         "data_description": {
-          "team_filter": "Saisissez une partie du nom d'une équipe, d'une catégorie ou d'une compétition (ex. U13) puis validez pour réduire la liste. Validez à nouveau pour confirmer l'équipe choisie."
+          "team_filter": "Saisissez une partie du nom d'une équipe, d'une catégorie ou d'une compétition (ex. U13) puis validez pour réduire la liste. Validez à nouveau pour confirmer l'équipe choisie.",
+          "custom_team_name": "Nom d'affichage optionnel utilisé partout (capteur Équipe, calendrier, automatisations, tableaux de bord). Laissez vide pour garder le nom officiel FFBB."
         }
       }
     },
@@ -51,6 +53,7 @@
         "title": "Options FFBB Tracker",
         "description": "Réglez la fréquence des mises à jour, et activez éventuellement un rafraîchissement plus rapide autour des heures de match pour avoir le score au plus tôt.",
         "data": {
+          "custom_team_name": "Nom personnalisé de l'équipe",
           "scan_interval": "Intervalle normal d'actualisation (minutes)",
           "live_polling": "Rafraîchissement accéléré les jours de match",
           "live_scan_interval": "Intervalle d'actualisation en direct (minutes)",
@@ -58,6 +61,7 @@
           "phase_change_days": "Jours sans match avant l'alerte de changement de phase"
         },
         "data_description": {
+          "custom_team_name": "Nom d'affichage optionnel utilisé par le capteur Équipe, le calendrier, les services et les tableaux de bord (laissez vide pour conserver le nom officiel FFBB).",
           "scan_interval": "Fréquence de vérification hors période de match (15 à 1 440 min).",
           "live_polling": "Bascule automatiquement sur un intervalle plus court autour des matchs.",
           "live_scan_interval": "Fréquence de vérification en mode rapide (2 à 15 min).",
@@ -183,6 +187,9 @@
       },
       "form": {
         "name": "Forme récente"
+      },
+      "team": {
+        "name": "Équipe"
       }
     }
   },

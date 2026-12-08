@@ -50,6 +50,9 @@
       },
       "form": {
         "default": "mdi:history"
+      },
+      "team": {
+        "default": "mdi:shield-account"
       }
     },
     "binary_sensor": {
