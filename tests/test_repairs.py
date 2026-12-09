@@ -27,6 +27,7 @@ from custom_components.ffbb_tracker.api import (
 )
 from custom_components.ffbb_tracker.const import (
     CONF_COMPETITION_NAME,
+    CONF_CUSTOM_TEAM_NAME,
     CONF_ENGAGEMENT_ID,
     CONF_ORGANISME_ID,
     CONF_POULE_ID,
@@ -144,6 +145,31 @@ async def test_placeholders_are_empty_for_a_removed_entry(hass):
     result = await _flow(hass, "does-not-exist").async_step_search()
 
     assert result["description_placeholders"] == {"team_name": ""}
+
+
+async def test_placeholders_show_the_custom_team_name_when_set(hass):
+    """The repair dialog shows the same display name as the issue itself."""
+    entry = _make_entry(hass)
+    hass.config_entries.async_update_entry(
+        entry, options={CONF_CUSTOM_TEAM_NAME: "  Les Aigles  "}
+    )
+
+    result = await _flow(hass, entry.entry_id).async_step_search()
+
+    assert result["description_placeholders"] == {"team_name": "Les Aigles"}
+
+
+async def test_placeholders_fall_back_to_the_official_name_when_custom_is_blank(
+    hass,
+):
+    entry = _make_entry(hass)
+    hass.config_entries.async_update_entry(
+        entry, options={CONF_CUSTOM_TEAM_NAME: "   "}
+    )
+
+    result = await _flow(hass, entry.entry_id).async_step_search()
+
+    assert result["description_placeholders"] == {"team_name": "Basket Landes"}
 
 
 # --- search -----------------------------------------------------------------

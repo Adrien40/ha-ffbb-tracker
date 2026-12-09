@@ -1,6 +1,6 @@
 # Test dependencies for the oldest Home Assistant release this integration
-# declares (hacs.json "homeassistant" is 2026.6.0).
-homeassistant==2026.6.0
-pytest-homeassistant-custom-component==0.13.336
+# declares (hacs.json "homeassistant" is 2026.7.0).
+homeassistant==2026.7.0
+pytest-homeassistant-custom-component==0.13.344
 pytest-asyncio
 pytest-cov

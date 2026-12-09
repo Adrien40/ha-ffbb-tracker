@@ -37,6 +37,7 @@ from . import get_rate_limiter
 from .api import FFBBClient
 from .const import (
     CONF_COMPETITION_NAME,
+    CONF_CUSTOM_TEAM_NAME,
     CONF_ENGAGEMENT_ID,
     CONF_ORGANISME_ID,
     CONF_POULE_ID,
@@ -91,8 +92,14 @@ class SeasonRolloverRepairFlow(RepairsFlow):
         custom repair flow, so every form passes them explicitly.
         """
         entry = self.hass.config_entries.async_get_entry(self._entry_id)
+        if entry is None:
+            return {"team_name": ""}
+        # Show the same name as the repair issue itself (the coordinator uses
+        # the custom display name when set). Searches for the team's new IDs
+        # keep using the official FFBB name from entry.data.
+        custom_name = str_or_empty(entry.options.get(CONF_CUSTOM_TEAM_NAME)).strip()
         return {
-            "team_name": str_or_empty(entry.data.get(CONF_TEAM_NAME)) if entry else ""
+            "team_name": custom_name or str_or_empty(entry.data.get(CONF_TEAM_NAME))
         }
 
     async def async_step_init(

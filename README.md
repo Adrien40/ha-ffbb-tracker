@@ -86,7 +86,7 @@ Designed for basketball players, parents, coaches, and supporters wishing to int
 
 ### ✅ Compatibility and Requirements
 * 🏷️ **Supported competitions**: All teams and championships available on `competitions.ffbb.com` (seniors, youth, departmental, regional, and national divisions).
-* ⚙️ **Required Home Assistant version**: Version 2026.3.0 or higher.
+* ⚙️ **Required Home Assistant version**: Version 2026.7.0 or higher.
 * 🌐 **Internet connection**: Required to fetch data from FFBB servers.
 * 🔍 **Search methods**:
   * By club or city name (e.g., *Basket Landes*, *Paris*).
@@ -174,6 +174,7 @@ Each configured team creates a dedicated device exposing 12 sensors, 3 binary se
 | 📊 **Rank** | Integer | Current position of the team in its pool (`sensor.<team>_rank`). *(Includes full standings table in attributes)* |
 | 📈 **Rank Evolution** | Text | Position difference (`+1`, `-2`, `0`) with dynamic icon (`sensor.<team>_rank_evolution`). |
 | 📉 **Recent Form** | Text | Last 5 results as a compact string (e.g. `W-W-L-W-D`). *(Includes win/loss/draw counts and current streak in attributes)* |
+| 🛡️ **Team** | Text | Active display name of the team (custom name if set, otherwise the official FFBB name). *(Attributes: `official_name`, `custom_name`, `competition`, `engagement_id`)* |
 | 📅 **Last Match: Date** | Timestamp | Date and time of the last played game. |
 | 👥 **Last Match: Opponent** | Text | Name of the last opponent faced. |
 | 🏆 **Last Match: Result** | Status | Outcome of the last match: **Win** (`win`), **Loss** (`loss`), or **Draw** (`draw`). |
@@ -218,7 +219,8 @@ Both are `None` when neither the team nor its club has a logo on file with the F
 3. Fill in the search form:
    * **Club search**: enter a few characters of the club or city name (e.g., `Bordeaux` or `Basket Landes`). Select your club, then pick the team from the retrieved list.
    * **Direct search**: paste the team page URL copied from `competitions.ffbb.com` (e.g., `https://competitions.ffbb.com/equipes/123456789`) or provide the raw numeric engagement ID.
-4. Pool and championship details are detected and configured automatically.
+4. *(Optional)* **Custom team name**: set a display name used everywhere (Team sensor, calendar, services, repairs, dashboards). Leave it blank to keep the official FFBB name. You can change it later in the integration **Options**; the device keeps the official name.
+5. Pool and championship details are detected and configured automatically.
 
 ---
 

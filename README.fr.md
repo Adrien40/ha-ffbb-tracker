@@ -87,7 +87,7 @@ Conçue pour les joueuses, joueurs, parents et supporters de basketball amateur 
 
 ### ✅ Compatibilité et prérequis
 * 🏷️ **Compétitions supportées** : toutes les équipes et compétitions répertoriées sur `competitions.ffbb.com` (seniors, jeunes, championnats départementaux, régionaux et nationaux).
-* ⚙️ **Version Home Assistant requise** : version 2026.3.0 ou supérieure.
+* ⚙️ **Version Home Assistant requise** : version 2026.7.0 ou supérieure.
 * 🌐 **Connexion internet** : requise pour actualiser les données depuis les serveurs de la FFBB.
 * 🔍 **Recherche simple** :
   * Par nom de club ou de commune (ex. : *Basket Landes*, *Paris*).
@@ -175,6 +175,7 @@ Chaque équipe configurée crée un appareil dédié regroupant 12 capteurs, 3 c
 | 📊 **Classement** | Entier | Position actuelle de l'équipe dans sa poule (`sensor.<equipe>_rank`). *(Contient le tableau complet du classement en attribut)* |
 | 📈 **Classement : Évolution** | Texte | Évolution de la position (`+1`, `-2`, `0`) avec icône adaptative (`sensor.<equipe>_rank_evolution`). |
 | 📉 **Forme récente** | Texte | Les 5 derniers résultats sous forme compacte (ex. `V-V-D-V-N`). *(Contient le nombre de victoires/défaites/nuls et la série en cours en attributs)* |
+| 🛡️ **Équipe** | Texte | Nom d'affichage actif de l'équipe (nom personnalisé s'il est défini, sinon nom officiel FFBB). *(Attributs : `official_name`, `custom_name`, `competition`, `engagement_id`)* |
 | 📅 **Dernier match : Date** | Timestamp | Date et heure du dernier match joué. |
 | 👥 **Dernier match : Adversaire** | Texte | Nom du dernier adversaire affronté. |
 | 🏆 **Dernier match : Résultat** | Statut | Résultat du dernier match : **Victoire** (`win`), **Défaite** (`loss`) ou **Nul** (`draw`). |
@@ -219,7 +220,8 @@ Les deux valent `None` lorsque ni l'équipe ni son club n'ont de logo enregistr�
 3. Renseignez votre recherche dans le formulaire :
    * **Recherche par club** : tapez quelques lettres du nom du club (ex. : `Bordeaux` ou `Basket Landes`). Sélectionnez ensuite le club souhaité, puis l'équipe engagée dans la liste proposée.
    * **Recherche directe** : collez directement l'adresse web de l'équipe copiée depuis le site de la FFBB (ex. : `https://competitions.ffbb.com/equipes/123456789`) ou collez simplement l'identifiant numérique de l'engagement.
-4. La détection de la poule et de la compétition est automatique.
+4. *(Facultatif)* **Nom personnalisé de l'équipe** : nom d'affichage utilisé partout (capteur Équipe, calendrier, services, réparations, tableaux de bord). Laissez vide pour garder le nom officiel FFBB. Modifiable ensuite dans les **Options** de l'intégration ; l'appareil conserve le nom officiel.
+5. La détection de la poule et de la compétition est automatique.
 
 ---
 

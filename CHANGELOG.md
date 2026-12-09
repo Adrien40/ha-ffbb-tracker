@@ -3,6 +3,18 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.1] — 2026-12-09
+
+# 🏀🏀🏀🏀🏀🏀🏀🏀🏀🏀
+
+### 🔧 Changed
+- **Minimum Home Assistant version raised to 2026.7.0** (was 2026.3.0 in 1.0.0 and 2026.6.0 in 1.1.0). Home Assistant 2026.7.0 fixes an XSS in the Statistics Graph card ([CVE-2026-91130](https://github.com/advisories/GHSA-wx4m-69m9-gx3m)), so the integration now requires it. Update Home Assistant before upgrading the integration.
+
+### 🐛 Fixed
+- Repair dialogs (season rollover, phase change) now show the custom team name, like the repair alert itself, instead of the official FFBB name.
+
+# 🏀🏀🏀🏀🏀🏀🏀🏀🏀🏀
+
 ## [1.1.0] — 2026-12-08
 
 # 🏀🏀🏀🏀🏀🏀🏀🏀🏀🏀
