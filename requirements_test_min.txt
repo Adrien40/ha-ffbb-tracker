@@ -2,5 +2,7 @@
 # declares (hacs.json "homeassistant" is 2026.7.0).
 homeassistant==2026.7.0
 pytest-homeassistant-custom-component==0.13.344
+# Temporary workaround: habluetooth 10+ removed util.recover_adapter still patched by pytest-homeassistant-custom-component
+habluetooth<10
 pytest-asyncio
 pytest-cov
