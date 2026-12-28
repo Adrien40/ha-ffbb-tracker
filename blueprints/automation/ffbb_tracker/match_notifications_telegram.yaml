@@ -81,7 +81,6 @@ blueprint:
   source_url: https://github.com/Adrien40/ha-ffbb-tracker/blob/main/blueprints/automation/ffbb_tracker/match_notifications_telegram.yaml
 
 mode: restart
-max_exceeded: silent
 
 # Le déclencheur du bouton "Actualiser" est évalué avant les variables
 # ci-dessous : la commande doit donc être calculée ici aussi, uniquement à
