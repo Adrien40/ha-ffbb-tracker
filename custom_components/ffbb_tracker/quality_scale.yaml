@@ -299,7 +299,10 @@ rules:
       Directus token refresh while authenticated requests are rejected --
       surfacing the persistent token breakage in the UI instead of leaving
       only a _LOGGER.warning and UpdateFailed -- and clears on the next
-      successful authenticated request or token refresh.
+      successful authenticated request or token refresh. A fourth issue,
+      legacy_card_resource, warns users who still have the old standalone
+      ha-ffbb-tracker-card resource registered in Lovelace and clears
+      automatically once that legacy resource is removed.
   stale-devices:
     status: exempt
     comment: One device per config entry; the device is removed with the entry, nothing goes stale independently.

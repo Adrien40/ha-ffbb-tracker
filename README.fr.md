@@ -17,7 +17,7 @@ Une **intégration complète pour Home Assistant** qui suit les résultats, cale
 
 > ℹ️ **À savoir** : cette intégration interroge l'API publique Directus utilisée par l'application web officielle `competitions.ffbb.com`, avec le même jeton d'accès public (lecture seule) et le même User-Agent de navigateur que le site officiel. Aucun compte ni identifiant personnel n'est nécessaire. Elle récupère l'ensemble des rencontres, résultats et classements de la poule en une seule requête optimisée.
 
-> 🖥️ **Carte Lovelace disponible** : envie d'une carte de tableau de bord prête à l'emploi plutôt que de construire la vôtre ? Découvrez la carte [FFBB Tracker Card](https://github.com/Adrien40/ha-ffbb-tracker-card) — rencontres, scores en direct et classements dans une seule carte.
+> 🖥️ **Carte Lovelace incluse** : plus besoin d'installer un second dépôt ! La carte interactive **FFBB Tracker Card** (rencontres, scores en direct, classements et fenêtres détaillées) est embarquée directement dans cette intégration et enregistrée automatiquement dans vos ressources Lovelace. Ajoutez simplement une carte depuis votre tableau de bord et cherchez **FFBB Tracker**. *(En mode Lovelace YAML, ajoutez `/ffbb_tracker/ha-ffbb-tracker-card.js` en ressource de type `module`. Si vous aviez installé le dépôt autonome `ha-ffbb-tracker-card`, vous pouvez le désinstaller de HACS / Marketplace sans rien perdre sur vos tableaux de bord.)*
 
 
 Si ce projet vous est utile, vous pouvez soutenir son développement 🙏
@@ -50,16 +50,16 @@ Si ce projet vous est utile, vous pouvez soutenir son développement 🙏
 ### 📊 Visualisation
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Adrien40/ha-ffbb-tracker-card/refs/heads/main/docs/screenshots/fr/card_preview.gif" width="500">
+  <img src="docs/screenshots/fr/card_preview.gif" width="500">
 </p>
 
 <p align="center">
-  <em>📊 Vue d’ensemble avec la carte Lovelace <a href="https://github.com/Adrien40/ha-ffbb-tracker-card">FFBB Tracker Card</a></em>
+  <em>📊 Vue d’ensemble avec la carte Lovelace <strong>FFBB Tracker Card</strong> (incluse automatiquement avec l'intégration)</em>
 </p>
 
 ### 🔍 Aperçu des entités
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Adrien40/ha-ffbb-tracker/main/docs/screenshots/entities_overview.png" width="350" alt="Aperçu des entités">
+  <img src="docs/screenshots/entities_overview.png" width="350" alt="Aperçu des entités">
 </p>
 <p align="center">
   <em>🔍 Entités créées automatiquement pour chaque équipe suivie</em>
@@ -67,7 +67,7 @@ Si ce projet vous est utile, vous pouvez soutenir son développement 🙏
 
 ### 📅 Calendrier officiel
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Adrien40/ha-ffbb-tracker/main/docs/screenshots/calendar.png" width="450" alt="Détails de la rencontre dans le calendrier">
+  <img src="docs/screenshots/calendar.png" width="450" alt="Détails de la rencontre dans le calendrier">
 </p>
 <p align="center">
   <em>📅 Calendrier des rencontres, adresse de la salle et résultats directement dans votre calendrier</em>

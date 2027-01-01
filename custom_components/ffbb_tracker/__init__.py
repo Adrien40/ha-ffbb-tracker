@@ -24,6 +24,7 @@ from .coordinator import (
     forget_not_found,
     str_or_empty,
 )
+from .frontend import async_register_frontend, async_unregister_frontend
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -60,16 +61,9 @@ type FFBBConfigEntry = ConfigEntry[FFBBDataUpdateCoordinator]
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """Register the integration's actions once, independently of any team.
-
-    Home Assistant's `action-setup` rule: actions belong in `async_setup`,
-    not `async_setup_entry`. Registered here they exist from startup on and
-    are never removed, so an automation calling one validates even while no
-    team is loaded, and a reload (every options change) never opens a
-    window where the action is missing. Handlers resolve their target
-    entries at call time (see `_resolve_target_entries`).
-    """
+    """Register the integration's actions and bundled card once."""
     async_setup_services(hass)
+    await async_register_frontend(hass)
     return True
 
 
@@ -99,6 +93,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: FFBBConfigEntry) -> bool
 
     entry.runtime_data = coordinator
 
+    await async_register_frontend(hass)
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
 
     return True
@@ -129,6 +124,8 @@ async def async_remove_entry(hass: HomeAssistant, entry: FFBBConfigEntry) -> Non
     await _async_load_not_found(hass)
     forget_not_found(hass, engagement_id, poule_id)
     delete_team_issues(hass, engagement_id)
+    if not hass.config_entries.async_entries(DOMAIN):
+        await async_unregister_frontend(hass)
 
 
 def _resolve_target_entries(

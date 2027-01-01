@@ -3,6 +3,16 @@
 All notable changes to this project are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.5.0] — 2027-01-01
+
+# 🏀🏀🏀🏀🏀🏀🏀🏀🏀🏀
+
+### ✨ New features
+- **Bundled Lovelace card**: the **FFBB Tracker Card** is now shipped directly inside the integration (`custom_components/ffbb_tracker/www/`) and registered automatically in Home Assistant's Lovelace resources (with automatic cache busting on updates). One installation now provides both the integration and the dashboard card, under a single unified version (`1.5.0`).
+- **Smooth migration for existing users**: if you previously installed the standalone `ha-ffbb-tracker-card` repository, a non-blocking warning in **Settings > System > Repairs** reminds you that you can safely uninstall it without losing your dashboards.
+
+# 🏀🏀🏀🏀🏀🏀🏀🏀🏀🏀
+
 ## [1.1.1] — 2026-12-09
 
 # 🏀🏀🏀🏀🏀🏀🏀🏀🏀🏀

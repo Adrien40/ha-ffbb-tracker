@@ -251,6 +251,10 @@
         }
       }
     },
+    "legacy_card_resource": {
+      "title": "FFBB Tracker: standalone card repository is no longer needed",
+      "description": "The FFBB Tracker Lovelace card is now bundled and registered automatically by the FFBB Tracker integration. An older standalone `ha-ffbb-tracker-card` resource is still registered in your Lovelace resources, which could override updates from the bundled card. You can safely uninstall `ha-ffbb-tracker-card` from HACS / Marketplace and remove its old resource; your existing dashboards will keep working without changes."
+    },
     "token_refresh_failing": {
       "title": "FFBB Tracker: public token refresh failing for {team_name}",
       "description": "Automatic renewal of the FFBB public API token has failed several times in a row for \"{team_name}\", and the current token is no longer accepted (updates cannot succeed until it works again). This may mean the FFBB has changed its `competitions.ffbb.com` API and this integration needs an update. Check for a newer release, or open an issue on GitHub if this persists."

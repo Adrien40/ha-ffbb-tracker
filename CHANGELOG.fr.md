@@ -3,6 +3,16 @@
 Toutes les modifications notables du projet sont documentées dans ce fichier.
 Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 
+## [1.5.0] — 2027-01-01
+
+# 🏀🏀🏀🏀🏀🏀🏀🏀🏀🏀
+
+### ✨ Nouveautés
+- **Carte Lovelace intégrée** : la carte **FFBB Tracker Card** est désormais livrée directement dans l'intégration (`custom_components/ffbb_tracker/www/`) et enregistrée automatiquement dans vos ressources Lovelace (avec gestion automatique du cache lors des mises à jour). Une seule installation fournit désormais l'intégration et la carte, sous un numéro de version unique (`1.5.0`).
+- **Transition douce pour les utilisateurs existants** : si vous aviez déjà installé le dépôt séparé `ha-ffbb-tracker-card`, une alerte non bloquante dans **Paramètres > Système > Corrections** vous invite à le désinstaller sans rien perdre sur vos tableaux de bord.
+
+# 🏀🏀🏀🏀🏀🏀🏀🏀🏀🏀
+
 ## [1.1.1] — 2026-12-09
 
 # 🏀🏀🏀🏀🏀🏀🏀🏀🏀🏀

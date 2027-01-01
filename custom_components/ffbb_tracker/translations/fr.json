@@ -251,6 +251,10 @@
         }
       }
     },
+    "legacy_card_resource": {
+      "title": "FFBB Tracker : le dépôt séparé de la carte n'est plus nécessaire",
+      "description": "La carte Lovelace FFBB Tracker est désormais incluse et enregistrée automatiquement par l'intégration FFBB Tracker. Une ancienne ressource autonome `ha-ffbb-tracker-card` est encore présente dans vos ressources Lovelace, ce qui pourrait masquer les mises à jour de la carte intégrée. Vous pouvez désinstaller `ha-ffbb-tracker-card` depuis HACS / Marketplace et supprimer son ancienne ressource sans rien perdre : vos tableaux de bord existants continueront de fonctionner à l'identique."
+    },
     "token_refresh_failing": {
       "title": "FFBB Tracker : échec du renouvellement du jeton public pour « {team_name} »",
       "description": "Le renouvellement automatique du jeton public de l'API FFBB a échoué plusieurs fois de suite pour « {team_name} », et le jeton actuel n'est plus accepté (les mises à jour ne peuvent plus aboutir tant que cela dure). Cela peut signifier que la FFBB a modifié son API `competitions.ffbb.com` et que cette intégration doit être mise à jour. Vérifiez qu'une nouvelle version n'est pas disponible, ou ouvrez une issue sur GitHub si le problème persiste."

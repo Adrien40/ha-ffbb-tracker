@@ -17,7 +17,7 @@ A **comprehensive Home Assistant integration** to track match results, schedules
 
 > ℹ️ **Good to know**: This integration queries the public Directus API used by the official `competitions.ffbb.com` web app, reusing the same public, read-only access token and browser User-Agent as the official site. No personal account or credentials are required. It fetches fixtures, results, and pool standings in a single optimized request.
 
-> 🖥️ **Dashboard card available**: Want a ready-made Lovelace card instead of building your own dashboard? Check out the [FFBB Tracker Card](https://github.com/Adrien40/ha-ffbb-tracker-card) — fixtures, live scores, and standings in one card.
+> 🖥️ **Dashboard card included**: No second repository to install! The interactive **FFBB Tracker Card** (fixtures, live scores, standings, and match modals) is bundled inside this integration and registered automatically in Home Assistant's Lovelace resources. Just add a card from your dashboard picker and search for **FFBB Tracker**. *(In Lovelace YAML mode, add `/ffbb_tracker/ha-ffbb-tracker-card.js` as a `module` resource. If you previously installed the standalone `ha-ffbb-tracker-card` repository, you can safely uninstall it from HACS / Marketplace without losing your dashboards.)*
 
 If you find this project useful, you can support its development 🙏
 
@@ -49,16 +49,16 @@ If you find this project useful, you can support its development 🙏
 ### 📊 Overview
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Adrien40/ha-ffbb-tracker-card/refs/heads/main/docs/screenshots/en/card_preview.gif" width="500">
+  <img src="docs/screenshots/en/card_preview.gif" width="500">
 </p>
 
 <p align="center">
-  <em>📊 Overview with the <a href="https://github.com/Adrien40/ha-ffbb-tracker-card">FFBB Tracker Card</a> Lovelace card</em>
+  <em>📊 Overview with the bundled <strong>FFBB Tracker Card</strong> Lovelace card (installed automatically with the integration)</em>
 </p>
 
 ### 🔍 Entities Overview
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Adrien40/ha-ffbb-tracker/refs/heads/main/docs/screenshots/entities_overview.png" width="350" alt="Entities Overview">
+  <img src="docs/screenshots/entities_overview.png" width="350" alt="Entities Overview">
 </p>
 <p align="center">
   <em>🔍 Entities automatically created for each tracked team</em>
@@ -66,7 +66,7 @@ If you find this project useful, you can support its development 🙏
 
 ### 📅 Official Calendar
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Adrien40/ha-ffbb-tracker/refs/heads/main/docs/screenshots/calendar.png" width="450" alt="Official Calendar Event">
+  <img src="docs/screenshots/calendar.png" width="450" alt="Official Calendar Event">
 </p>
 <p align="center">
   <em>📅 Match fixtures, venue address, and results directly in your calendar</em>
